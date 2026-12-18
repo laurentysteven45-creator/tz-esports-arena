@@ -4,118 +4,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TZ ESPORTS ARENA - Admin</title>
+<title>TZ ESPORTS ARENA | Admin</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;padding:20px;
-  background:#090d16;color:white;
-  font-family:Arial,sans-serif
+* {
+  box-sizing: border-box;
 }
-.container{max-width:1000px;margin:auto}
-h1,h2{color:#f2c14e}
-.card{
-  background:#151e2d;
-  border:1px solid #344258;
-  border-radius:12px;
-  padding:20px;margin:15px 0
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #090d16;
+  color: white;
+  font-family: Arial, sans-serif;
 }
-input,button{
-  width:100%;padding:13px;
-  margin:8px 0;border-radius:7px;
-  font-size:15px
+
+.container {
+  max-width: 1000px;
+  margin: auto;
 }
-input{
-  background:#090d16;color:white;
-  border:1px solid #344258
+
+h1, h2 {
+  color: #f2c14e;
 }
-button{
-  background:#d5a52b;color:#111;
-  border:0;font-weight:bold;
-  cursor:pointer
+
+.card {
+  background: #151e2d;
+  border: 1px solid #344258;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
 }
-button:disabled{opacity:.5}
-.secondary{background:#344258;color:white}
-.approve{background:#16834a;color:white}
-.reject{background:#a83232;color:white}
-.hidden{display:none}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-  gap:12px
+
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 7px;
+  font-size: 15px;
 }
-.stat{
-  background:#111a2a;
-  padding:18px;border-radius:10px
+
+input {
+  background: #090d16;
+  color: white;
+  border: 1px solid #344258;
 }
-.stat strong{font-size:25px;color:#f2c14e}
-.player{
-  background:#111a2a;
-  padding:15px;margin:12px 0;
-  border-radius:9px;
-  overflow-wrap:anywhere
+
+button {
+  background: #d5a52b;
+  color: #111;
+  border: 0;
+  font-weight: bold;
+  cursor: pointer;
 }
-.small{color:#bbb;font-size:13px}
+
+.secondary {
+  background: #344258;
+  color: white;
+}
+
+.approve {
+  background: #16834a;
+  color: white;
+}
+
+.reject {
+  background: #a83232;
+  color: white;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  background: #111a2a;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.stat strong {
+  font-size: 25px;
+  color: #f2c14e;
+}
+
+.player {
+  background: #111a2a;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  color: #f2c14e;
+  overflow-wrap: anywhere;
+}
+
+.small {
+  color: #bbb;
+  font-size: 13px;
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 
-<h1>TZ ESPORTS ARENA</h1>
-<p>ADMIN CONTROL DASHBOARD</p>
+<header>
+  <h1>TZ ESPORTS ARENA</h1>
+  <p>CHEZA • SHINDANA • SHINDA</p>
+  <p>ADMIN CONTROL DASHBOARD</p>
+</header>
 
+<!-- ADMIN LOGIN -->
 <div id="loginBox" class="card">
   <h2>Ingia kama Admin</h2>
+
   <form id="loginForm">
-    <input id="email" type="email"
-      placeholder="Email ya Admin" required>
-    <input id="password" type="password"
-      placeholder="Password" required>
-    <button type="submit">INGIA</button>
+    <input
+      id="email"
+      type="email"
+      placeholder="Email ya Admin"
+      required
+    >
+
+    <input
+      id="password"
+      type="password"
+      placeholder="Password"
+      required
+    >
+
+    <button id="loginButton" type="submit">
+      INGIA
+    </button>
   </form>
-  <p id="loginMessage"></p>
+
+  <p id="loginMessage" class="message"></p>
 </div>
 
+<!-- ADMIN DASHBOARD -->
 <div id="dashboard" class="hidden">
+
   <div class="card">
     <h2>Karibu Admin</h2>
+
     <button id="refreshButton" class="secondary">
-      Sasisha taarifa
+      SASISHA TAARIFA
     </button>
+
     <button id="logoutButton" class="secondary">
-      Toka kwenye akaunti
+      TOKA KWENYE AKAUNTI
     </button>
   </div>
 
+  <!-- STATISTICS -->
   <div class="stats">
+
     <div class="stat">
       <p>Waliosajiliwa</p>
       <strong id="total">0</strong>
     </div>
+
     <div class="stat">
       <p>Waliokubaliwa</p>
       <strong id="approved">0</strong>
     </div>
+
     <div class="stat">
       <p>Wanasubiri</p>
       <strong id="pending">0</strong>
     </div>
+
     <div class="stat">
       <p>Nafasi zilizobaki</p>
       <strong id="remaining">32</strong>
     </div>
+
   </div>
 
+  <!-- PLAYERS -->
   <div class="card">
     <h2>Orodha ya Wachezaji</h2>
-    <p id="listMessage"></p>
+
+    <p id="listMessage" class="message"></p>
+
     <div id="playersList"></div>
   </div>
+
 </div>
 
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL =
 "https://mdufbsegctyhusinevoo.supabase.co";
@@ -131,81 +220,139 @@ const db = window.supabase.createClient(
 const loginBox = document.getElementById("loginBox");
 const dashboard = document.getElementById("dashboard");
 
+const loginMessage =
+document.getElementById("loginMessage");
+
+const listMessage =
+document.getElementById("listMessage");
+
+// ADMIN LOGIN
 document.getElementById("loginForm")
-.addEventListener("submit", async function(e){
+.addEventListener("submit", async function(e) {
+
   e.preventDefault();
 
-  const message = document.getElementById("loginMessage");
-  message.textContent = "Inaingia...";
+  const button = document.getElementById("loginButton");
 
-  const {error} = await db.auth.signInWithPassword({
-    email: document.getElementById("email").value.trim(),
-    password: document.getElementById("password").value
+  button.disabled = true;
+  button.textContent = "INAINGIA...";
+  loginMessage.textContent = "";
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  const { error } = await db.auth.signInWithPassword({
+    email: email,
+    password: password
   });
 
-  if(error){
-    message.textContent = "Imeshindikana kuingia. Hakiki email na password.";
+  button.disabled = false;
+  button.textContent = "INGIA";
+
+  if (error) {
+    loginMessage.textContent =
+      "Imeshindikana kuingia. Hakiki Email na Password.";
     return;
   }
 
   await checkAdmin();
 });
 
-async function checkAdmin(){
-  const {data:{session}} = await db.auth.getSession();
+// CHECK ADMIN PERMISSION
+async function checkAdmin() {
 
-  if(!session){
+  const { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
+
+  if (sessionError || !sessionData.session) {
     loginBox.classList.remove("hidden");
     dashboard.classList.add("hidden");
     return;
   }
 
-  const {data,isError} = await db.rpc("is_admin");
+  const { data, error } = await db.rpc("is_admin");
 
-  if(isError || data !== true){
+  if (error || data !== true) {
+
     await db.auth.signOut();
-    document.getElementById("loginMessage").textContent =
+
+    loginBox.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+
+    loginMessage.textContent =
       "Akaunti hii haina ruhusa za Admin.";
+
     return;
   }
 
   loginBox.classList.add("hidden");
   dashboard.classList.remove("hidden");
+
   await loadPlayers();
 }
 
-async function loadPlayers(){
-  const list = document.getElementById("playersList");
-  const message = document.getElementById("listMessage");
+// LOAD PLAYERS
+async function loadPlayers() {
 
-  message.textContent = "Inapakia taarifa...";
+  const list = document.getElementById("playersList");
+
+  listMessage.textContent =
+    "Inapakia taarifa za wachezaji...";
+
   list.innerHTML = "";
 
-  const {data,error} = await db
+  const { data, error } = await db
     .from("registrations")
     .select("*")
-    .order("created_at",{ascending:false});
+    .order("created_at", { ascending: false });
 
-  if(error){
-    message.textContent = "Imeshindwa kupata taarifa za wachezaji.";
+  if (error) {
+
+    listMessage.textContent =
+      "Hitilafu: Imeshindwa kupata taarifa. " + error.message;
+
     return;
   }
 
   const players = data || [];
-  const approved = players.filter(p=>p.status==="approved").length;
-  const pending = players.filter(p=>p.status==="pending").length;
 
-  document.getElementById("total").textContent = players.length;
-  document.getElementById("approved").textContent = approved;
-  document.getElementById("pending").textContent = pending;
+  const approved =
+    players.filter(p => p.status === "approved").length;
+
+  const pending =
+    players.filter(p => p.status === "pending").length;
+
+  const occupied =
+    players.filter(p =>
+      p.status === "approved" || p.status === "pending"
+    ).length;
+
+  document.getElementById("total").textContent =
+    players.length;
+
+  document.getElementById("approved").textContent =
+    approved;
+
+  document.getElementById("pending").textContent =
+    pending;
+
   document.getElementById("remaining").textContent =
-    Math.max(0,32-approved);
+    Math.max(0, 32 - occupied);
 
-  message.textContent = players.length
-    ? "Jumla ya usajili: "+players.length
-    : "Bado hakuna wachezaji.";
+  listMessage.textContent =
+    "Jumla ya usajili: " + players.length;
 
-  players.forEach(player=>{
+  if (players.length === 0) {
+    listMessage.textContent =
+      "Bado hakuna wachezaji waliosajiliwa.";
+    return;
+  }
+
+  players.forEach(player => {
+
     const card = document.createElement("div");
     card.className = "player";
 
@@ -213,74 +360,98 @@ async function loadPlayers(){
     title.textContent = player.gamer_name;
 
     const details = document.createElement("p");
+
     details.textContent =
-      "Jina: "+player.full_name+
-      " | User ID: "+player.efootball_user_id+
-      " | WhatsApp: "+player.whatsapp+
-      " | Mahali: "+player.location+
-      " | Hali: "+player.status;
+      "Jina: " + player.full_name +
+      " | User ID: " + player.efootball_user_id +
+      " | WhatsApp: " + player.whatsapp +
+      " | Mahali: " + player.location +
+      " | Hali: " + player.status;
 
-    const approve = document.createElement("button");
-    approve.textContent = "Kubali usajili";
-    approve.className = "approve";
-    approve.onclick = ()=>updateStatus(player.id,"approved");
+    card.appendChild(title);
+    card.appendChild(details);
 
-    const reject = document.createElement("button");
-    reject.textContent = "Kataa usajili";
-    reject.className = "reject";
-    reject.onclick = ()=>updateStatus(player.id,"rejected");
+    if (player.status !== "approved") {
 
-    card.append(title,details);
+      const approve = document.createElement("button");
 
-    if(player.status !== "approved"){
+      approve.textContent = "KUBALI USAJILI";
+      approve.className = "approve";
+
+      approve.onclick = function() {
+        updateStatus(player.id, "approved");
+      };
+
       card.appendChild(approve);
     }
-    if(player.status !== "rejected"){
+
+    if (player.status !== "rejected") {
+
+      const reject = document.createElement("button");
+
+      reject.textContent = "KATAA USAJILI";
+      reject.className = "reject";
+
+      reject.onclick = function() {
+        updateStatus(player.id, "rejected");
+      };
+
       card.appendChild(reject);
     }
 
     list.appendChild(card);
+
   });
 }
 
-async function updateStatus(id,status){
+// UPDATE PLAYER STATUS
+async function updateStatus(id, status) {
+
   const confirmed = confirm(
-    "Unataka kubadilisha hali ya usajili?"
+    "Una uhakika unataka kubadilisha hali ya usajili?"
   );
-  if(!confirmed)return;
 
-  const {error} = await db
+  if (!confirmed) return;
+
+  const { error } = await db
     .from("registrations")
-    .update({status:status})
-    .eq("id",id);
+    .update({ status: status })
+    .eq("id", id);
 
-  if(error){
-    alert("Imeshindwa kubadilisha usajili.");
+  if (error) {
+
+    alert("Imeshindwa kubadilisha usajili: " + error.message);
+
     return;
   }
 
   alert("Hali ya usajili imebadilishwa.");
+
   await loadPlayers();
 }
 
+// REFRESH
 document.getElementById("refreshButton")
-.addEventListener("click",loadPlayers);
+.addEventListener("click", loadPlayers);
 
+// LOGOUT
 document.getElementById("logoutButton")
-.addEventListener("click",async()=>{
+.addEventListener("click", async function() {
+
   await db.auth.signOut();
+
   dashboard.classList.add("hidden");
   loginBox.classList.remove("hidden");
+
+  loginMessage.textContent =
+    "Umetoka kwenye akaunti.";
+
 });
 
-db.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_OUT"){
-    dashboard.classList.add("hidden");
-    loginBox.classList.remove("hidden");
-  }
-});
-
+// CHECK SESSION WHEN PAGE OPENS
 checkAdmin();
+
 </script>
+
 </body>
 </html>
