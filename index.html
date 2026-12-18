@@ -97,6 +97,112 @@
   <footer>
     TZ ESPORTS ARENA © 2026
     <p>Cheza • Shindana • Shinda</p>
-  </footer>
+  
+</footer>
+
+<!-- SEHEMU YA USAJILI -->
+<section id="usajili" style="padding:30px 18px;max-width:850px;margin:auto;">
+  <h2 class="gold">Jisajili kwenye Mashindano</h2>
+  <p>TZ eFootball Christmas Cup 2026</p>
+
+  <form id="registrationForm" class="card">
+    <label>Jina kamili</label>
+    <input id="full_name" type="text" required placeholder="Jina lako kamili">
+
+    <label>Jina la mchezo (Gaming Name)</label>
+    <input id="gamer_name" type="text" required placeholder="Gaming Name">
+
+    <label>eFootball User ID</label>
+    <input id="efootball_user_id" type="text" required placeholder="User ID yako">
+
+    <label>Namba ya WhatsApp</label>
+    <input id="whatsapp" type="tel" required placeholder="07XXXXXXXX">
+
+    <label>Mahali unapoishi</label>
+    <input id="location" type="text" required placeholder="Mfano: Kibaha, Pwani">
+
+    <label style="display:block;margin:15px 0;">
+      <input id="consent" type="checkbox" required>
+      Nakubali taarifa zangu zitumike kwa usajili wa mashindano.
+    </label>
+
+    <button type="submit" class="btn">Tuma Usajili</button>
+    <p id="formMessage"></p>
+  </form>
+</section>
+
+<style>
+#registrationForm {
+  padding:20px;
+}
+#registrationForm input:not([type="checkbox"]) {
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  padding:12px;
+  margin:8px 0 18px;
+  border-radius:7px;
+  border:1px solid #344258;
+  background:#090d16;
+  color:white;
+}
+#registrationForm label {
+  color:#f2c14e;
+}
+#registrationForm button {
+  border:0;
+  cursor:pointer;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://mdufbsegctyhusinevoo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_EyTqH8aydvi3YNKUQUCRpA_NmiqD2OQ";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("registrationForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const message = document.getElementById("formMessage");
+  const button = this.querySelector("button");
+
+  const player = {
+    full_name: document.getElementById("full_name").value.trim(),
+    gamer_name: document.getElementById("gamer_name").value.trim(),
+    efootball_user_id: document.getElementById("efootball_user_id").value.trim(),
+    whatsapp: document.getElementById("whatsapp").value.trim(),
+    location: document.getElementById("location").value.trim(),
+    consent: document.getElementById("consent").checked,
+    status: "pending"
+  };
+
+  button.disabled = true;
+  message.textContent = "Inatuma usajili...";
+
+  try {
+    const { error } = await supabaseClient
+      .from("registrations")
+      .insert([player]);
+
+    if (error) throw error;
+
+    message.textContent = "Hongera! Usajili wako umepokelewa.";
+    this.reset();
+  } catch (error) {
+    console.error(error);
+    message.textContent = error.code === "23505"
+      ? "User ID hii tayari imesajiliwa."
+      : "Usajili haukufanikiwa. Jaribu tena.";
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+
 </body>
 </html>
