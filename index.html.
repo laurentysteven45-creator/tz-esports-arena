@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TZ ESPORTS ARENA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #090d16;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px 15px;
+      background: #111a2a;
+      text-align: center;
+      border-bottom: 2px solid #d5a52b;
+    }
+    header h1 { color: #f2c14e; margin: 5px; }
+    header p { color: #ddd; }
+    nav { padding: 14px; text-align: center; }
+    nav a {
+      color: #f2c14e;
+      text-decoration: none;
+      margin: 8px;
+    }
+    .hero {
+      text-align: center;
+      padding: 65px 15px;
+      background: linear-gradient(140deg,#17253b,#090d16);
+    }
+    .hero h2 { font-size: 34px; }
+    .gold { color: #f2c14e; }
+    .btn {
+      display: inline-block;
+      background: #d5a52b;
+      color: #111;
+      padding: 13px 22px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section { padding: 30px 18px; max-width: 850px; margin: auto; }
+    .card {
+      background: #151e2d;
+      border: 1px solid #344258;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #aaa;
+      border-top: 1px solid #344258;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TZ ESPORTS ARENA</h1>
+    <p>CHEZA • SHINDANA • SHINDA</p>
+  </header>
+
+  <nav>
+    <a href="#nyumbani">Nyumbani</a>
+    <a href="#mashindano">Mashindano</a>
+    <a href="#kuhusu">Kuhusu</a>
+  </nav>
+
+  <div class="hero" id="nyumbani">
+    <h2>Karibu <span class="gold">TZ ESPORTS ARENA</span></h2>
+    <p>Jukwaa la mashindano ya michezo ya kielektroniki Tanzania.</p>
+    <a class="btn" href="#mashindano">Tazama Mashindano</a>
+  </div>
+
+  <section id="mashindano">
+    <h2 class="gold">Mashindano Yanayokuja</h2>
+    <div class="card">
+      <h3>TZ eFootball Christmas Cup 2026</h3>
+      <p>Wachezaji: 32</p>
+      <p>Tarehe: 25 Desemba 2026</p>
+      <p>Mwisho wa usajili: 23 Desemba 2026</p>
+      <p>Kiingilio kilichopangwa: TSh 2,000</p>
+      <p>Maelezo ya zawadi na malipo yatatangazwa kwenye kanuni rasmi kabla ya kupokea fedha.</p>
+    </div>
+  </section>
+
+  <section id="kuhusu">
+    <h2 class="gold">Kuhusu Sisi</h2>
+    <p>Tunawaunganisha wachezaji wa Tanzania kupitia mashindano ya haki, ushindani na burudani.</p>
+  </section>
+
+  <footer>
+    TZ ESPORTS ARENA © 2026
+    <p>Cheza • Shindana • Shinda</p>
+  </footer>
+</body>
+</html>
